@@ -1,6 +1,6 @@
 # Error codes for Crawler
 
-IntegrityErrors:
+*IntegrityErrors*:
 Errors which concern the integrity of the files; these are more severe than simple access errors and usually require special treatment
 
 * 1001: one or more branches are missing
@@ -8,5 +8,5 @@ Errors which concern the integrity of the files; these are more severe than simp
 * 1003: PDG ID mismatch
 * 1004: zero events - thrown if files are empty, but readable
 
-AccessErrors:
-all kinds of access errors should return 2000, these errors should include the ones thrown by XrootD if the underlying calls fail.
+*AccessErrors*:
+all kinds of access errors should return 2000, these errors should include the ones thrown by XrootD if the underlying calls fail. May be temporary.
