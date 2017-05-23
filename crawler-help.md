@@ -11,3 +11,5 @@ Errors which concern the integrity of the files; these are more severe than simp
 
 *AccessErrors*:
 all kinds of access errors should return 2000, these errors should include the ones thrown by XrootD if the underlying calls fail. May be temporary.
+
+* 3000: raised if crawler segfaults, thrown if message == 'problem in C++; program state has been reset'
