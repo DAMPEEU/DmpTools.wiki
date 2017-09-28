@@ -1,3 +1,4 @@
+MAINTAINER: @david-droz
 # Error codes for Crawler
 
 *IntegrityErrors*:
