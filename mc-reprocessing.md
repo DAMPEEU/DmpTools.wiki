@@ -34,6 +34,7 @@ We want to reprocess **allHe-v5r4p0_10TeV_100TeV** with v6r0p0 of the DmpSoftwar
 You can ignore the `sleep_cycle`. This was in the past to run this code in daemon mode. This could be implemented in the future; but really, you just dispatch say, 10k jobs and come back the next day. `log_level` maps to the DmpSoftware log level. Anything above ERROR produces excessively long log files. `files_per_job` should be adjusted according to the `time_per_job` requirement. All data is written automatically in the `scratch_dir`, whereas job-scripts, output & error files are stored in the `workdir`. The `tag` is important in order to match the correct name of the output file. `inputloc` is typically a list, but is processed using the python `glob` module, so it understands wildcards.
 
 Once done, you simply dispatch the job with:
+
      python ~/soft/DmpTools/mc_reprocess/submit.py config.yaml
 
-and watch the magic happen. Note that the script will dispatch all jobs at once, but make sure that the maximum number of running jobs is what you specified in the yaml, using the `max_jobs` tag. If you encounter errors in the batch submission, this is likely due to too many jobs being submitted at once. Try a) to increase the number of files per job and b) limit the number of input files to be processed.
+... and watch the magic happen. Note that the script will dispatch all jobs at once, but make sure that the maximum number of running jobs is what you specified in the yaml, using the `max_jobs` tag. If you encounter errors in the batch submission, this is likely due to too many jobs being submitted at once. Try a) to increase the number of files per job and b) limit the number of input files to be processed.
