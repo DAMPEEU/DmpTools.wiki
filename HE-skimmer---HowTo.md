@@ -124,8 +124,17 @@ submit_queue		long
 
 If you *modify* the skimmer, e.g. by adding another filter, please note that you need to change these parameters accordingly (such as _n_out_streams). Also note that the first few days of DAQ were significantly more than 90 files. The margins are set to 90+/-20 files to accept as many days as possible during the first pass. 
 
+While _apply_cut_ is a variable that's a left-over of the original author of the code, its value to 3 should be left as is. Below are the different behaviors (refer to Geneva support document of CRE analysis, published later in 2017)
+```
+ 0 : no filter
+ 1 : passed_bgo_containment_cut
+ 2 : passed_bgo_containment_cut && passed_maxBarLayer_cut
+ 3 : same as 2, initially also add Xtr>150 cut, but this is removed.
+```
+Details on the implementation of the _apply_cut_ variable may be found in the `main.cc` file.
+
 # Extending the skimmer
-By now, most of the hard-coded values have been removed, so extending the skimmer to additional streams should be straightforward. The main code lives in `code/app/main.cc`. This code is compiled and executed on each compute node. Following how `photon_filter2(DmpEvent *pev)` is implemented should be sufficient to add additional streams. Change of the overall logic is highly discouraged at this point. Note that the filter uses the [DmpEvent](http://dpnc.unige.ch/dampe/doxygen/trunk/classDmpEvent.html) implementation. 
+By now, most of the hard-coded values have been removed, so extending the skimmer to additional streams should be straightforward. The main code lives in `code/app/main.cc`. This code is compiled and executed on each compute node. Following how `photon_filter2` is implemented should be sufficient to add additional streams. Change of the overall logic is highly discouraged at this point. Note that the filter uses the [DmpEvent](http://dpnc.unige.ch/dampe/doxygen/trunk/classDmpEvent.html) implementation. 
 Particular care should be taken when declaring the the output data streams:
 
 ```
