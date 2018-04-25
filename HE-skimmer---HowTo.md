@@ -185,7 +185,7 @@ f_out_data_photon2->Close();
 This concludes the extension of the base code of the skimmer. To include an additional file stream, the user still has to modify `scripts/check_skimmed_files.bash` (look for commented lines referring to `#photon2`), as well as `scripts/plot_summary.C` (make sure to include another TH1F for the additional stream!), `scripts/make_summary_plot.bash` which contains a few pointers for an additional stream and *finally* `code/scripts/submit/submit.bash` in which additional streams should be entered.
 
 # Description of files
-## skimming directory
+## /
 _PMO_cluster_precache.bash_ - not used, ignore (check with original author)
 
 _check_ - see above
