@@ -177,7 +177,8 @@ f_out_data_photon2_dir->cd();
 t_out_data_photon2->Write(); 
 rm_out_data_photon2->Write(); 
 TDirectory *hk_out_data_photon2_dir = f_out_data_photon2_dir->mkdir("HousekeepingData"); 
-hk_out_data_photon2_dir->cd(); for (int i=0; i<n_hk_in; i++) hk_out_data_photon2[i]->Write(); 
+hk_out_data_photon2_dir->cd(); 
+for (int i=0; i<n_hk_in; i++) hk_out_data_photon2[i]->Write(); 
 f_out_data_photon2->Close();
 ```
 
