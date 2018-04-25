@@ -180,3 +180,5 @@ TDirectory *hk_out_data_photon2_dir = f_out_data_photon2_dir->mkdir("Housekeepin
 hk_out_data_photon2_dir->cd(); for (int i=0; i<n_hk_in; i++) hk_out_data_photon2[i]->Write(); 
 f_out_data_photon2->Close();
 ```
+
+This concludes the extension of the base code of the skimmer. To include an additional file stream, the user still has to modify `scripts/check_skimmed_files.bash` (look for commented lines referring to `#photon2`), as well as `scripts/plot_summary.C` (make sure to include another TH1F for the additional stream!) and finally `scripts/make_summary_plot.bash` which contains a few pointers for an additional stream. 
