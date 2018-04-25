@@ -131,6 +131,9 @@ While _apply_cut_ is a variable that's a left-over of the original author of the
  2 : passed_bgo_containment_cut && passed_maxBarLayer_cut
  3 : same as 2, initially also add Xtr>150 cut, but this is removed.
 ```
+`passed_bgo_containment_cut` : projection of BGO trajectory must be within 280mm from the center in top and bottom layers
+`passed_maxBarLayer_cut` : maximum of energy deposition in layers 1,2,3 (starting from 0) must not be on the side bars
+
 Details on the implementation of the _apply_cut_ variable may be found in the `main.cc` file.
 
 # Extending the skimmer
