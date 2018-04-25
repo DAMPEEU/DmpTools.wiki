@@ -186,10 +186,17 @@ This concludes the extension of the base code of the skimmer. To include an addi
 
 # Description of files
 _PMO_cluster_precache.bash_ - not used, ignore (check with original author)
+
 _check_ - see above
+
 _check_memory_footprint_unige_pbs.bash_ - deprecated
+
 _kill_all_rsync.bash_ - unused?
+
 _monitorSubmission.sh_ - get a one-line summary of running / pending days
+
 _parameters.txt_ - see above
+
 _run.bash_ - the core skimming program that's executed inside e.g. a screen
+
 _start_ / _stop_ - see above
