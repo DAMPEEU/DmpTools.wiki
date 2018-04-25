@@ -1,0 +1,125 @@
+# Build Instructions
+assuming you are working inside a new directory (on e.g. a new computer), first retrieve the code from upstream 
+```
+git clone https://github.com/DAMPEEU/DmpTools.git
+cd DmpTools/HE_skimmer
+```
+From now on, let's assume you are running in this directory, in the `parameters.txt` this is defined as _exec_location_
+
+To build the skimmer directory, infrastructure, etc., you need to make sure that the following values in `parameters.txt` are set correctly, see below for an example:
+```
+### DAMPE softeare realease and installation path
+dampe_sw_release        DmpSoftware-5-4-2
+dampe_sw_path           /cvmfs/dampe.cern.ch/rhel6-64/opt/releases/
+-----------------------------------------------------------------------------
+### ROOT
+root_sw_path            /cvmfs/dampe.cern.ch/rhel6-64/opt/externals/root/latest/
+```
+
+Once set, call `cd code; ./build.bash`
+```
+[dampe_prod@gridvm7 HE_skimmer]$ cd code; ./build.bash
+
+>>>> Execute build.bash
+
+
+which gcc /cvmfs/dampe.cern.ch/centos7/opt/rh/devtoolset-4/root/usr/bin/gcc
+which g++ /cvmfs/dampe.cern.ch/centos7/opt/rh/devtoolset-4/root/usr/bin/g++
+which ld /usr/bin/ld
+
+Use /cvmfs/dampe.cern.ch/centos7/opt/DMPSW/
+Use DmpSoftware-6-0-0
+
+Use /cvmfs/dampe.cern.ch/centos7/opt/root-5-34-36
+
+creating directories
+mkdir: created directory ‘lib’
+mkdir: created directory ‘bin’
+mkdir: created directory ‘../code/scripts/plots’
+compiling ./app/main.cc
+g++  -g -Wall -fPIC -Wno-deprecated -ggdb -Wno-reorder -Wno-return-type -Wno-unused-but-set-variable -pthread -std=c++1y -Wno-deprecated-declarations -m64 -I/cvmfs/dampe.cern.ch/centos7/opt/root-5-34-36/include -Iincludes -I/cvmfs/dampe.cern.ch/centos7/opt/DMPSW//DmpSoftware-6-0-0/include -L/cvmfs/dampe.cern.ch/centos7/opt/root-5-34-36/lib -lCore -lCint -lRIO -lNet -lHist -lGraf -lGraf3d -lGpad -lTree -lRint -lPostscript -lMatrix -lPhysics -lMathCore -lThread -pthread -lm -ldl -rdynamic  -L/cvmfs/dampe.cern.ch/centos7/opt/DMPSW//DmpSoftware-6-0-0/lib -lDmpKernel -lDmpAnls -lDmpAnlsStk -lDmpEventFilter -lDmpEvent -lDmpHex2Root -lDmpRdcStk -lDmpReco -lDmpService -lDmpSimu -lDmpTool -lOrbitTools -lRawDataSplit  -c ./app/main.cc
+./app/main.cc: In function ‘int main(int, char**)’:
+./app/main.cc:309:16: warning: unused variable ‘Xtr’ [-Wunused-variable]
+         double Xtr=sumRms*sumRms*sumRms*sumRms*fracLayer[13]/8000000.;
+                ^
+compiling and linking main
+g++  -g -Wall -fPIC -Wno-deprecated -ggdb -Wno-reorder -Wno-return-type -Wno-unused-but-set-variable -pthread -std=c++1y -Wno-deprecated-declarations -m64 -I/cvmfs/dampe.cern.ch/centos7/opt/root-5-34-36/include -Iincludes -I/cvmfs/dampe.cern.ch/centos7/opt/DMPSW//DmpSoftware-6-0-0/include -L/cvmfs/dampe.cern.ch/centos7/opt/root-5-34-36/lib -lCore -lCint -lRIO -lNet -lHist -lGraf -lGraf3d -lGpad -lTree -lRint -lPostscript -lMatrix -lPhysics -lMathCore -lThread -pthread -lm -ldl -rdynamic  -L/cvmfs/dampe.cern.ch/centos7/opt/DMPSW//DmpSoftware-6-0-0/lib -lDmpKernel -lDmpAnls -lDmpAnlsStk -lDmpEventFilter -lDmpEvent -lDmpHex2Root -lDmpRdcStk -lDmpReco -lDmpService -lDmpSimu -lDmpTool -lOrbitTools -lRawDataSplit  main.o -o main
+```
+
+Now, proceed to the next section.
+
+# Run Instructions
+It's best to run the skimmer inside a screen terminal as it continuously writes processing information to the screen, which however can be retrieved at any time by checking the `nohup.out` file. In principle, there's 3 main commands:
+```
+./start  --> start the skimming (will terminate itself once done)
+./stop   --> interrupt the skimming (incl. deletion of already submitted jobs)
+./check  --> check if code can be built and files are accessible 
+```
+
+Control over the skimmer is achieved by modifying the aforementioned `parameters.txt` file, see below:
+
+```
+eduroam-10-200-21-39:git zimmer$ cat ~/tmp/parameters.txt
+-----------------------------------------------------------------------------
+### Location of 2A data files
+2A_data_location	/beegfs/dampe/prod/FM/FlightData/releases/PMO_cluster/6.0.0
+##/beegfs/dampe/prod/FM/FlightData/2A/
+#/beegfs/dampe/prod/FM/FlightData/releases/6.0.0
+## fix xrootd ingest first!
+-----------------------------------------------------------------------------
+### Location of output files, file lists and bookeeping files
+output_location		/beegfs/dampe/prod/FM/skim/6.0.0/v2
+-----------------------------------------------------------------------------
+### Version of the skim
+skim_version		v2
+-----------------------------------------------------------------------------
+### Dates to process
+year_start		2016
+year_end		2016
+month_start		1
+month_end		12
+day_start		1
+day_end			31
+-----------------------------------------------------------------------------
+### DAMPE softeare realease and installation path
+dampe_sw_release	DmpSoftware-6-0-0
+dampe_sw_path		/cvmfs/dampe.cern.ch/centos7/opt/DMPSW/
+-----------------------------------------------------------------------------
+### ROOT
+root_sw_path		/cvmfs/dampe.cern.ch/centos7/opt/root-5-34-34
+-----------------------------------------------------------------------------
+### Time interval within which execution start is sampled
+start_execution_delay   60 seconds
+-----------------------------------------------------------------------------
+### Locaiton of the skimmer executable
+exec_location		/beegfs/dampe/prod/UserSpace/dampe_prod/HEskim/code
+-----------------------------------------------------------------------------
+### Files to process
+file_start		1
+file_end		-1 # set to -1 to process all available files
+max_files		90 # files per day
+n_out_streams		7  # number of output streams: 6 energy bins + 1 photon stream
+-----------------------------------------------------------------------------
+### Events to process
+event_start		0
+event_end		-1 # set to -1 to process all events
+-----------------------------------------------------------------------------
+### Cut ID for skimmer
+apply_cut		3
+-----------------------------------------------------------------------------
+### Cluster type:	unige_pbs
+#			unige_local
+#			pmo_lsf
+#			pmo_local
+system_type		unige_slurm
+-----------------------------------------------------------------------------
+### Maximum number of jobs to be submitted at a time
+max_n_jobs		200
+-----------------------------------------------------------------------------
+### Job menagement system cridentials
+submit_user		dampe_prod
+submit_queue		long
+-----------------------------------------------------------------------------
+```
+
+If you *modify* the skimmer, e.g. by adding another filter, please note that you need to change these parameters accordingly (such as _n_out_streams). Also note that the first few days of DAQ were significantly more than 90 files. The margins are set to 90+/-20 files to accept as many days as possible during the first pass. 
