@@ -182,9 +182,10 @@ for (int i=0; i<n_hk_in; i++) hk_out_data_photon2[i]->Write();
 f_out_data_photon2->Close();
 ```
 
-This concludes the extension of the base code of the skimmer. To include an additional file stream, the user still has to modify `scripts/check_skimmed_files.bash` (look for commented lines referring to `#photon2`), as well as `scripts/plot_summary.C` (make sure to include another TH1F for the additional stream!) and finally `scripts/make_summary_plot.bash` which contains a few pointers for an additional stream. 
+This concludes the extension of the base code of the skimmer. To include an additional file stream, the user still has to modify `scripts/check_skimmed_files.bash` (look for commented lines referring to `#photon2`), as well as `scripts/plot_summary.C` (make sure to include another TH1F for the additional stream!), `scripts/make_summary_plot.bash` which contains a few pointers for an additional stream and *finally* `code/scripts/submit/submit.bash` in which additional streams should be entered.
 
 # Description of files
+## skimming directory
 _PMO_cluster_precache.bash_ - not used, ignore (check with original author)
 
 _check_ - see above
@@ -200,3 +201,36 @@ _parameters.txt_ - see above
 _run.bash_ - the core skimming program that's executed inside e.g. a screen
 
 _start_ / _stop_ - see above
+
+## code
+_build.bash_ - used to build folder structure, see above
+
+_run.bash_ - this code is actually what is executed inside a job script, calls the main routine
+
+_mkf_ - template of Makefile, if needed, make changes here rather than in _makefile_
+
+## code/scripts
+_check_files.bash_ - counts input files for skimming & checks if they can be opened
+
+_check_skimmed_files.bash_ - assembles skimming statistics
+
+_get_file_lists.bash_ - will connect to mass storage and assemble `*.list` files
+
+_get_summary.bash_ - will make summary of skimming
+
+_make_summary_plot.bash_ - creates the big summary table
+
+_plot_summary.C_ - plotting
+
+_read_local_file.C_ - access ROOT file, do not touch.
+
+_setup-externals*.sh_ - copy of standard externals setup, usually a clone from /cvmfs
+
+## code/scripts/submit
+_launch.bash_ - code executed to facilitate mass submission to HPC clusters
+
+_*check_jobs.bash_ - check for running jobs
+
+_*kill_jobs.bash_  - instructions to kill associated jobs
+
+_submit.bash_ - assembles HPC job file on the fly (change for additional streams)
