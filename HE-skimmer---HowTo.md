@@ -123,3 +123,51 @@ submit_queue		long
 ```
 
 If you *modify* the skimmer, e.g. by adding another filter, please note that you need to change these parameters accordingly (such as _n_out_streams). Also note that the first few days of DAQ were significantly more than 90 files. The margins are set to 90+/-20 files to accept as many days as possible during the first pass. 
+
+# Extending the skimmer
+By now, most of the hard-coded values have been removed, so extending the skimmer to additional streams should be straightforward. The main code lives in `code/app/main.cc`. This code is compiled and executed on each compute node. Following how `photon_filter2(DmpEvent *pev)` is implemented should be sufficient to add additional streams. Change of the overall logic is highly discouraged at this point. Note that the filter uses the [DmpEvent](http://dpnc.unige.ch/dampe/doxygen/trunk/classDmpEvent.html) implementation. 
+Particular care should be taken when declaring the the output data streams:
+
+```
+TFile* f_out_data_photon2 = new TFile("data_photon2.root","RECREATE"); 
+TDirectory* f_out_data_photon2_dir = gDirectory; 
+TTree* t_out_data_photon2 = t_in->CloneTree(0); 
+TTree* hk_out_data_photon2[n_hk_in]; 
+for (int i=0; i<n_hk_in; i++) hk_out_data_photon2[i] = hk_in[i]->CloneTree(0); 
+TTree* rm_out_data_photon2 = rm_in->CloneTree(0);
+```
+
+as well as the fact that the HK data should be copied to each output file independently:
+```
+  //@ save all housekeeping data to each output file
+    for (int i=0; i<n_hk_in; i++) {
+        int n_hk_events = hk_in[i]->GetEntries();
+        for(long int event=0; event<n_hk_events; event++){
+            hk_in[i]->GetEntry(event);
+            hk_out_data_002_010[i]->Fill();
+            hk_out_data_010_025[i]->Fill();
+            hk_out_data_025_050[i]->Fill();
+            hk_out_data_050_100[i]->Fill();
+            hk_out_data_100_500[i]->Fill();
+            hk_out_data_500_000[i]->Fill();
+            hk_out_data_photon[i]->Fill();
+            //hk_out_data_photon2[i]->Fill();
+        }
+    }
+```
+
+The logic of pass/fail of the filter is implemented at the end of the event loop
+```
+if (pass_photon2) { f_out_data_photon2_dir->cd(); t_out_data_photon2->Fill(); }
+```
+
+and in the end data is written & files are closed.
+
+```
+f_out_data_photon2_dir->cd(); 
+t_out_data_photon2->Write(); 
+rm_out_data_photon2->Write(); 
+TDirectory *hk_out_data_photon2_dir = f_out_data_photon2_dir->mkdir("HousekeepingData"); 
+hk_out_data_photon2_dir->cd(); for (int i=0; i<n_hk_in; i++) hk_out_data_photon2[i]->Write(); 
+f_out_data_photon2->Close();
+```
