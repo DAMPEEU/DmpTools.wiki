@@ -216,7 +216,7 @@ _mkf_ - template of Makefile, if needed, make changes here rather than in _makef
 ## code/scripts
 _check_files.bash_ - counts input files for skimming & checks if they can be opened
 
-_check_skimmed_files.bash_ - assembles skimming statistics
+_check_skimmed_files.bash_ - assembles skimming statistics (can be called with the `delete` argument to remove bad files on the fly)
 
 _get_file_lists.bash_ - will connect to mass storage and assemble `*.list` files
 
