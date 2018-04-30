@@ -6,6 +6,8 @@ cd DmpTools/HE_skimmer
 ```
 From now on, let's assume you are running in this directory, in the `parameters.txt` this is defined as _exec_location_
 
+``IMPORTANT: note that depending on the batch submission engine, you may need to ensure that the *exec_location* is accessible by your batch system (e.g. on slurm, each node needs to be able to write the output/error file to a global storage engine, such as /beegfs)``
+
 To build the skimmer directory, infrastructure, etc., you need to make sure that the following values in `parameters.txt` are set correctly, see below for an example:
 ```
 ### DAMPE softeare realease and installation path
